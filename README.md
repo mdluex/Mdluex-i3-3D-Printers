@@ -4,7 +4,7 @@ This repository contains the firmware configurations for the **Mdluex i3** 3D pr
 
 **🚀 Recommendation: Klipper is the recommended firmware for the Mdluex i3 due to its advanced features, ease of configuration, and input shaping capabilities.**
 
-However, full support for **Marlin 2.1.3-b3** is also provided for those who prefer it.
+However, full support for **Marlin 2.1.3** (stable) is also provided for those who prefer it.
 
 ## Hardware Specifications
 
@@ -146,7 +146,7 @@ chmod +x uninstall.sh && ./uninstall.sh
 
 The Marlin configuration is located in the `Marlin/` directory.
 
-Kept in sync with the Klipper RAMPS config (same steps/mm, PID, probe offset, input shaping and accel - see the table above).
+Upgraded to **Marlin 2.1.3 stable** (from 2.1.3-beta3). Kept in sync with the Klipper RAMPS config (same steps/mm, PID, probe offset, input shaping and accel - see the table above).
 `Marlin/Marlin/config.ini` is applied at build time, so it is the main source; `Configuration.h` / `Configuration_adv.h` hold the same values.
 
 ### Key Features

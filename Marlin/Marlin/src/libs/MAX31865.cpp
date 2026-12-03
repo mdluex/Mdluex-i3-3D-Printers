@@ -138,7 +138,7 @@ SPISettings MAX31865::spiConfig = SPISettings(
  * @param ref_res   The resistance of the reference resistor, in ohms.
  * @param wire_res  The resistance of the wire connecting the sensor to the RTD, in ohms.
  */
-void MAX31865::begin(max31865_numwires_t wires, const_float_t zero_res, const_float_t ref_res, const_float_t wire_res) {
+void MAX31865::begin(max31865_numwires_t wires, const float zero_res, const float ref_res, const float wire_res) {
   resNormalizer = 100.0f / zero_res;  // reciprocal of resistance, scaled by 100
   refRes = ref_res;
   wireRes = wire_res;
@@ -499,7 +499,7 @@ float MAX31865::temperature(float rtd_res) {
 
 /**
  * MAX31865 SPI Timing constants
- * See MAX31865 datasheet (https://datasheets.maximintegrated.com/en/ds/MAX31865.pdf)
+ * See MAX31865 datasheet (https://datasheets.maximintegrated.com/en/ds/max31865.pdf)
  * All timings in nsec, minimum values.
  */
 
@@ -577,7 +577,8 @@ void MAX31865::writeRegister8(uint8_t addr, uint8_t data) {
 }
 
 void MAX31865::spiBeginTransaction() {
-  digitalWrite(sclkPin, LOW); // ensure CPOL0
+  if (sclkPin != TERN(LARGE_PINMAP, -1UL, 255))
+    digitalWrite(sclkPin, LOW); // ensure CPOL0
   DELAY_NS_VAR(MAX31865_SPI_TIMING_TCWH); // ensure minimum time of CS inactivity after previous operation
   digitalWrite(cselPin, LOW);
   DELAY_NS_VAR(MAX31865_SPI_TIMING_TCC);
