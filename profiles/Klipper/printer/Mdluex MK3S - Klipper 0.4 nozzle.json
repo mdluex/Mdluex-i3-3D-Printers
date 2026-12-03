@@ -95,5 +95,11 @@
 	"version": "2.3.1.0",
 	"retract_restart_extra": [
 		"0.05"
+	],
+	"z_hop": [
+		"0.2"
+	],
+	"retract_lift_enforce": [
+		"Top Only"
 	]
 }

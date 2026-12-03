@@ -17,6 +17,19 @@ However, full support for **Marlin 2.1.3** (stable) is also provided for those w
 *   **Probe**: Fixed probe on Z-MIN (Offsets: X 30, Y 10, Z 4.075)
 *   **Bed Tramming**: Supports "Screws Tilt Adjust" (Corner leveling)
 
+### ⚠️ Known issue: worn right Z lead-screw nut (2026-12-03)
+The brass nut on the **right Z lead screw is worn**, so the screw wobbles inside it. Every fast Z move rattles the right end of the X gantry.
+On the "Angry Duck" print, the old Z-hop (0.4 mm on every retraction, ~1000 hops in the head layers) made a loud knocking sound. It tore the outer wall on the right (+X) side of the head, leaving a long vertical gap.
+The G-code at that spot was clean (no seam, retraction or support there), so the cause was mechanical.
+
+Workarounds until a **new nut** is fitted:
+*   **Z-hop reduced 0.4 → 0.2 mm, and only over top surfaces** (`retract_lift_enforce = Top Only`) in both Orca printer profiles.
+*   Travel avoids crossing walls (`reduce_crossing_wall`), so the nozzle stays inside the part.
+*   Z is already limited in Klipper (`max_z_velocity: 10`, `max_z_accel: 100`).
+*   Keep the lead screw greased, and check that the nut's mounting screws in the X-end are tight.
+
+After the new nut is fitted, Z-hop can go back to 0.4 mm on all surfaces if travel over tall parts needs it.
+
 ### Shared calibration values (Klipper and Marlin use the same numbers)
 
 | Setting | Value |
@@ -90,16 +103,19 @@ and all process profiles:
 
 | Process | Layer | Use | Outer / inner wall | Infill |
 |---|---|---|---|---|
-| `0.12mm Fine @Mdluex` | 0.12 | Small detailed parts | 50 / 90 mm/s | 20% gyroid, 3 walls |
-| `0.16mm Quality @Mdluex` | 0.16 | Visible parts | 60 / 110 mm/s | 20% gyroid, 3 walls |
-| `0.20mm Standard @Mdluex` | 0.20 | Everyday, strong | 60 / 100 mm/s | 20% gyroid, 3 walls |
-| `0.20mm Speed @Mdluex` | 0.20 | Fast prints | 120 / 200 mm/s | 20% crosshatch, 2 walls |
-| `0.24mm Speed @Mdluex` | 0.24 | Faster | 110 / 180 mm/s | 20% crosshatch, 2 walls |
-| `0.28mm Speed @Mdluex` | 0.28 | Drafts | 100 / 160 mm/s | 20% crosshatch, 2 walls |
+| `0.12mm Fine @Mdluex` | 0.12 | Small detailed parts | 50 / 90 mm/s | 15% gyroid, 3 walls |
+| `0.16mm Quality @Mdluex` | 0.16 | Visible parts | 60 / 110 mm/s | 15% gyroid, 3 walls |
+| `0.20mm Standard @Mdluex` | 0.20 | Everyday, strong | 60 / 100 mm/s | 15% gyroid, 3 walls |
+| `0.20mm Speed @Mdluex` | 0.20 | Fast prints | 80 / 200 mm/s | 15% crosshatch, 2 walls |
+| `0.24mm Speed @Mdluex` | 0.24 | Faster | 80 / 180 mm/s | 15% crosshatch, 2 walls |
+| `0.28mm Speed @Mdluex` | 0.28 | Drafts | 80 / 160 mm/s | 15% crosshatch, 2 walls |
 
 All layer heights are multiples of 0.04 mm (one full Z motor step on the TR8x8 screw) for even layers.
 Speed is limited automatically by the filament's max volumetric speed (9 mm³/s, measured with the Orca max-flow test), so the hotend never under-extrudes.
-Top surfaces: monotonic lines, one top wall, 1500 mm/s² accel. Outer walls: 2000 mm/s² (Speed) / 1500 (Quality) to reduce ringing.
+Top surfaces: monotonic lines, one top wall, 1500 mm/s² accel. Outer walls: max 80 mm/s at 1500 mm/s² on every profile, which keeps curved surfaces smooth.
+Seams: placed at the **back**, with a **scarf seam** on smooth curves (corners keep a normal hidden seam). Each outer loop ends with a small inward wipe ("wipe on loops") so the retraction happens inside the wall, not on the surface.
+Z-hop: **reduced 0.4 → 0.2 mm, only over top surfaces**, and travel avoids crossing walls (see the worn right Z nut issue under Hardware Specifications).
+Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap for easy removal. Brim-to-object gap 0.2 mm.
 
 ### How to Import
 *   **Bundle**: Orca → File → Import → **Import Configs...** → select the `.orca_printer` file.
