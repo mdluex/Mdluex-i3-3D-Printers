@@ -1,0 +1,54 @@
+{
+	"compatible_printers": [
+		"Prusa MK3S 0.4 nozzle"
+	],
+	"enable_pressure_advance": [
+		"1"
+	],
+	"filament_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"filament_flow_ratio": [
+		"1.016"
+	],
+	"filament_max_volumetric_speed": [
+		"9"
+	],
+	"filament_retract_when_changing_layer": [
+		"0"
+	],
+	"filament_settings_id": [
+		"Generic PLA @Mdluex"
+	],
+	"filament_wipe": [
+		"0"
+	],
+	"from": "User",
+	"hot_plate_temp": [
+		"65"
+	],
+	"hot_plate_temp_initial_layer": [
+		"65"
+	],
+	"inherits": "Generic PLA @System",
+	"name": "Generic PLA @Mdluex",
+	"nozzle_temperature": [
+		"225"
+	],
+	"nozzle_temperature_initial_layer": [
+		"225"
+	],
+	"nozzle_temperature_range_high": [
+		"240"
+	],
+	"pressure_advance": [
+		"0.82"
+	],
+	"textured_plate_temp": [
+		"65"
+	],
+	"textured_plate_temp_initial_layer": [
+		"65"
+	],
+	"version": "2.3.1.0"
+}

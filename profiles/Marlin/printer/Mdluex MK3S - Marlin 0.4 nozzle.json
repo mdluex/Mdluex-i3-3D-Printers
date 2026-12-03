@@ -1,0 +1,115 @@
+{
+	"change_filament_gcode": "M600",
+	"deretraction_speed": [
+		"0"
+	],
+	"from": "User",
+	"gcode_flavor": "marlin2",
+	"inherits": "Prusa MK3S 0.4 nozzle",
+	"machine_end_gcode": "; Mdluex i3 - Marlin end (mirrors Klipper END_PRINT)\nM104 S0 ; hotend off\nM140 S0 ; bed off\nM107 ; fan off\nG91\nG1 E-5 F300 ; retract\nG1 Z10 F600 ; lift\nG90\nG1 X10 Y140 F6000 ; park front-left, bed stays inside frame\nM84 X Y E ; motors off (Z stays on)\nM221 S100\nM300 S3000 P1000\nG4 P250\nM300 S3000 P500\n",
+	"machine_max_acceleration_extruding": [
+		"3000",
+		"2000"
+	],
+	"machine_max_acceleration_retracting": [
+		"3000",
+		"2500"
+	],
+	"machine_max_acceleration_x": [
+		"3500",
+		"2000"
+	],
+	"machine_max_acceleration_y": [
+		"3500",
+		"2000"
+	],
+	"machine_max_jerk_e": [
+		"5",
+		"2.5"
+	],
+	"machine_max_jerk_x": [
+		"6",
+		"9"
+	],
+	"machine_max_jerk_y": [
+		"6",
+		"9"
+	],
+	"machine_max_jerk_z": [
+		"5",
+		"0.4"
+	],
+	"machine_max_junction_deviation": [
+		"0.013"
+	],
+	"machine_max_speed_x": [
+		"300",
+		"200"
+	],
+	"machine_max_speed_y": [
+		"300",
+		"200"
+	],
+	"machine_pause_gcode": "M601",
+	"machine_start_gcode": "; Mdluex i3 - Marlin 2.1.3 start (mirrors Klipper START_PRINT)\nG90 ; absolute coordinates\nM83 ; relative extruder\nM220 S100 ; speed 100% (speed is set by the slicer)\nM221 S100 ; flow 100% (flow ratio is applied by the slicer)\nM140 S[first_layer_bed_temperature] ; start heating bed\nM104 S150 ; warm nozzle, no oozing\nG28 ; home all\nG1 Z50 F600 ; lift nozzle away from the hot bed while heating\nM190 S[first_layer_bed_temperature] ; wait for bed\nG29 ; probe 5x5 bilinear mesh\nM420 S1 Z10 ; enable mesh, fade over 10mm\nG1 Z50 F600 ; lift again while the nozzle heats\nG1 X179 Y0 F6000 ; park above purge start\nM109 S[first_layer_temperature] ; wait for nozzle\n; purge line\nG1 Z3 F600\nG1 X170 F1000\nG1 Z0.2 F720\nG1 X110 E8 F900\nG1 X40 E10 F700\nG1 E-0.8 F2100\nG1 Z2 F600\nG92 E0\n",
+	"manual_filament_change": "1",
+	"max_resonance_avoidance_speed": "300",
+	"name": "Mdluex MK3S - Marlin 0.4 nozzle",
+	"nozzle_type": [
+		"brass"
+	],
+	"printable_area": [
+		"0x0",
+		"230x0",
+		"230x210",
+		"0x210"
+	],
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "Mdluex MK3S - Marlin 0.4 nozzle",
+	"retract_before_wipe": [
+		"0%"
+	],
+	"retract_length_toolchange": [
+		"6.5"
+	],
+	"retract_restart_extra_toolchange": [
+		"0.05"
+	],
+	"retraction_length": [
+		"3"
+	],
+	"retraction_speed": [
+		"35"
+	],
+	"support_multi_bed_types": "1",
+	"version": "2.3.1.0",
+	"emit_machine_limits_to_gcode": "1",
+	"machine_max_acceleration_travel": [
+		"3500",
+		"2000"
+	],
+	"machine_max_acceleration_e": [
+		"10000",
+		"5000"
+	],
+	"machine_max_acceleration_z": [
+		"100",
+		"100"
+	],
+	"machine_max_speed_z": [
+		"10",
+		"10"
+	],
+	"machine_max_speed_e": [
+		"25",
+		"25"
+	],
+	"retract_restart_extra": [
+		"0.05"
+	]
+}

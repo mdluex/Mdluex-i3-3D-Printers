@@ -1,0 +1,96 @@
+{
+	"change_filament_gcode": "M600",
+	"deretraction_speed": [
+		"0"
+	],
+	"from": "User",
+	"gcode_flavor": "klipper",
+	"host_type": "octoprint",
+	"inherits": "Prusa MK3S 0.4 nozzle",
+	"machine_end_gcode": "END_PRINT",
+	"machine_max_acceleration_extruding": [
+		"3500",
+		"2000"
+	],
+	"machine_max_acceleration_retracting": [
+		"3500",
+		"2500"
+	],
+	"machine_max_acceleration_x": [
+		"4000",
+		"2000"
+	],
+	"machine_max_acceleration_y": [
+		"3000",
+		"2000"
+	],
+	"machine_max_jerk_e": [
+		"5",
+		"2.5"
+	],
+	"machine_max_jerk_x": [
+		"6",
+		"9"
+	],
+	"machine_max_jerk_y": [
+		"6",
+		"9"
+	],
+	"machine_max_jerk_z": [
+		"5",
+		"0.4"
+	],
+	"machine_max_junction_deviation": [
+		"0.3"
+	],
+	"machine_max_speed_x": [
+		"300",
+		"200"
+	],
+	"machine_max_speed_y": [
+		"250",
+		"200"
+	],
+	"machine_pause_gcode": "PAUSE",
+	"machine_start_gcode": "START_PRINT BED_TEMP=[first_layer_bed_temperature] EXTRUDER_TEMP=[first_layer_temperature] FLOW=[filament_flow_ratio]",
+	"manual_filament_change": "1",
+	"max_resonance_avoidance_speed": "300",
+	"name": "Mdluex MK3S - Klipper 0.4 nozzle",
+	"nozzle_type": [
+		"brass"
+	],
+	"print_host": "http://mdluexi3.local:7125",
+	"print_host_webui": "http://mdluexi3.local",
+	"printable_area": [
+		"0x0",
+		"230x0",
+		"230x210",
+		"0x210"
+	],
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "Mdluex MK3S - Klipper 0.4 nozzle",
+	"printhost_authorization_type": "user",
+	"printhost_ssl_ignore_revoke": "1",
+	"retract_before_wipe": [
+		"0%"
+	],
+	"retract_length_toolchange": [
+		"6.5"
+	],
+	"retract_restart_extra_toolchange": [
+		"0.05"
+	],
+	"retraction_length": [
+		"6.5"
+	],
+	"retraction_speed": [
+		"35"
+	],
+	"support_multi_bed_types": "1",
+	"version": "2.3.1.0"
+}

@@ -1,0 +1,16 @@
+{
+    "from": "User",
+    "inherits": "0.20mm Standard @MK3S 0.4",
+    "is_custom_defined": "0",
+    "name": "0.20mm Standard @Mdluex",
+    "outer_wall_line_width": "107%",
+    "print_settings_id": "0.20mm Standard @Mdluex",
+    "sparse_infill_pattern": "grid",
+    "support_bottom_z_distance": "0.5",
+    "support_top_z_distance": "0.5",
+    "support_type": "tree(auto)",
+    "travel_speed": "40",
+    "version": "2.3.1.0",
+    "wall_generator": "classic",
+    "wall_loops": "2"
+}
