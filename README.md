@@ -23,8 +23,8 @@ However, full support for **Marlin 2.1.3** (stable) is also provided for those w
 |---|---|
 | Steps/mm (X / Y / Z / E) | 100 / 159.40 / 800 / 103.23 |
 | Max speed / accel | 300 mm/s / 3500 mm/s² |
-| Input shaper | X 32 Hz, Y 95 Hz (MZV on Klipper, ZV on Marlin) - measured from the Orca ringing tower |
-| Pressure advance / Linear Advance K | 0.82 (Orca PA pattern, PLA) |
+| Input shaper | X 80 Hz, Y 45 Hz (MZV on Klipper, ZV on Marlin) - confirmed by test cubes |
+| Pressure advance / Linear Advance K | 0.3 (PLA - confirmed by an A/B test cube; 0.82 caused layer banding) |
 | Hotend PID (Kp / Ki / Kd) | 11.717 / 0.898 / 38.225 (re-tuned with `PID_TUNE_HOTEND`, part fan on) |
 | Part fan max | 80 % (`max_power: 0.8` / `FAN_MAX_PWM 204`) - stops the fan out-cooling the heater |
 | Bed PID (Kp / Ki / Kd) | 44.952 / 1.946 / 259.595 |
@@ -85,7 +85,7 @@ Located in: `profiles/`
 | `profiles/Klipper/` | `Mdluex MK3S - Klipper 0.4 nozzle` | Klipper (calls `START_PRINT` / `END_PRINT`) |
 | `profiles/Marlin/` | `Mdluex MK3S - Marlin 0.4 nozzle` | Marlin 2.1.3 (full start/end G-code, `M600`, LA via `M900`) |
 
-Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.82)
+Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.3 (all confirmed by test cubes))
 and all process profiles:
 
 | Process | Layer | Use | Outer / inner wall | Infill |
@@ -150,7 +150,7 @@ Upgraded to **Marlin 2.1.3 stable** (from 2.1.3-beta3). Kept in sync with the Kl
 `Marlin/Marlin/config.ini` is applied at build time, so it is the main source; `Configuration.h` / `Configuration_adv.h` hold the same values.
 
 ### Key Features
-*   **Input Shaping** (X 32 Hz, Y 95 Hz) and **Linear Advance** (K 0.82)
+*   **Input Shaping** (X 80 Hz, Y 45 Hz) and **Linear Advance** (K 0.3)
 *   **Bilinear 5x5 mesh** with 10 mm fade, **Bed Tramming / Screws Tilt Adjust**
 *   **Z Probe Offset Wizard**, **Babystepping**
 *   **Filament change (`M600`)** and pause park at X10 Y140
