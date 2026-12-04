@@ -39,7 +39,7 @@
 	"initial_layer_infill_speed": "25",
 	"layer_height": "0.16",
 	"seam_gap": "0%",
-	"seam_position": "back",
+	"seam_position": "aligned_back",
 	"seam_slope_type": "external",
 	"seam_slope_conditional": "1",
 	"support_style": "tree_organic",
@@ -47,5 +47,10 @@
 	"brim_object_gap": "0.2",
 	"wipe_on_loops": "1",
 	"reduce_crossing_wall": "1",
-	"max_travel_detour_distance": "0"
+	"max_travel_detour_distance": "0",
+	"seam_slope_inner_walls": "1",
+	"seam_slope_start_height": "10%",
+	"seam_slope_min_length": "10",
+	"scarf_joint_speed": "35",
+	"extra_perimeters_on_overhangs": "1"
 }

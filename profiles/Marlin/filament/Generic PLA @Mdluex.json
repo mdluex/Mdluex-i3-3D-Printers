@@ -50,5 +50,11 @@
 	"textured_plate_temp_initial_layer": [
 		"65"
 	],
-	"version": "2.3.1.0"
+	"version": "2.3.1.0",
+	"slow_down_layer_time": [
+		"12"
+	],
+	"slow_down_min_speed": [
+		"20"
+	]
 }

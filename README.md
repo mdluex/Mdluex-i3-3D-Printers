@@ -98,7 +98,7 @@ Located in: `profiles/`
 | `profiles/Klipper/` | `Mdluex MK3S - Klipper 0.4 nozzle` | Klipper (calls `START_PRINT` / `END_PRINT`) |
 | `profiles/Marlin/` | `Mdluex MK3S - Marlin 0.4 nozzle` | Marlin 2.1.3 (full start/end G-code, `M600`, LA via `M900`) |
 
-Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.3 (all confirmed by test cubes))
+Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.3 (all confirmed by test cubes); bed 65 °C, minimum layer time 12 s)
 and all process profiles:
 
 | Process | Layer | Use | Outer / inner wall | Infill |
@@ -113,9 +113,11 @@ and all process profiles:
 All layer heights are multiples of 0.04 mm (one full Z motor step on the TR8x8 screw) for even layers.
 Speed is limited automatically by the filament's max volumetric speed (9 mm³/s, measured with the Orca max-flow test), so the hotend never under-extrudes.
 Top surfaces: monotonic lines, one top wall, 1500 mm/s² accel. Outer walls: max 80 mm/s at 1500 mm/s² on every profile, which keeps curved surfaces smooth.
-Seams: placed at the **back**, with a **scarf seam** on smooth curves (corners keep a normal hidden seam). Each outer loop ends with a small inward wipe ("wipe on loops") so the retraction happens inside the wall, not on the surface.
+Seams: **aligned back** (aligned, kept to the back of the part), with a **scarf seam** on smooth curves for outer and inner walls (corners keep a normal hidden seam). The scarf seam is 10 mm long, 35 mm/s, start height 10 %. Each outer loop ends with a small inward wipe ("wipe on loops") so the retraction happens inside the wall, not on the surface.
 Z-hop: **reduced 0.4 → 0.2 mm, only over top surfaces**, and travel avoids crossing walls (see the worn right Z nut issue under Hardware Specifications).
-Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap for easy removal. Brim-to-object gap 0.2 mm.
+Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap for easy removal. Brim-to-object gap 0.2 mm. Extra perimeters on steep overhangs.
+
+**Compared with the Anycubic Kobra S1 profiles (Anycubic Slicer Next):** the S1 process settings are almost the same as ours, because both come from the same Bambu/Orca defaults (walls, shells, overhang speeds, supports, brim, cooling). The S1's better quality comes from its hardware: CoreXY, direct drive (0.8 mm retraction, PA 0.035), 20 000 mm/s² with input shaping, and stronger cooling. Those values do not transfer to a Bowden i3. Taken from the S1: scarf seam details, extra perimeters on overhangs, a 12 s minimum layer time (20 mm/s minimum speed) so small tops and tips cool. Kept ours: 225 °C / flow 1.016 / PA 0.3 / 3 mm retraction (tested on this printer), bed 65 °C (S1: 55 °C), and support gap 0.25 mm (S1: 0.18 mm, which only works with its stronger cooling).
 
 ### How to Import
 *   **Bundle**: Orca → File → Import → **Import Configs...** → select the `.orca_printer` file.
