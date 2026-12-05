@@ -332,7 +332,7 @@
     "support_base_pattern": "default",
     "support_base_pattern_spacing": "2.5",
     "support_bottom_interface_spacing": "0.5",
-    "support_bottom_z_distance": "0.34",
+    "support_bottom_z_distance": "0.48",
     "support_critical_regions_only": "0",
     "support_expansion": "0",
     "support_filament": "0",
@@ -360,10 +360,10 @@
     "support_speed": [
         "150"
     ],
-    "support_style": "tree_hybrid",
+    "support_style": "default",
     "support_threshold_angle": "30",
     "support_threshold_overlap": "50%",
-    "support_top_z_distance": "0.34",
+    "support_top_z_distance": "0.48",
     "support_type": "tree(auto)",
     "symmetric_infill_y_axis": "0",
     "thick_bridges": "0",

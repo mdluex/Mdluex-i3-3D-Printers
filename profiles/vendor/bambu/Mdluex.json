@@ -1,6 +1,6 @@
 {
     "name": "Mdluex",
-    "version": "01.03.00.00",
+    "version": "01.04.00.00",
     "force_update": "0",
     "description": "Mdluex i3 (Prusa i3 MK3S clone, Bowden, Klipper or Marlin)",
     "machine_model_list": [
