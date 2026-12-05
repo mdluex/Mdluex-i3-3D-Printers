@@ -32,7 +32,7 @@ MODEL = 'Mdluex i3'   # file prefix of the shared bed model / texture
 # One printer model per firmware: Orca's printer list shows one entry per model and nozzle,
 # so two presets on the same model would hide one of them.
 MODELS = {'Mdluex i3 Klipper 0.4 nozzle': 'Mdluex i3 Klipper', 'Mdluex i3 Marlin 0.4 nozzle': 'Mdluex i3 Marlin'}
-VERSION = '01.02.00.00'
+VERSION = '01.03.00.00'
 
 MACHINES = {   # vendor preset name -> source preset in this repo
     'Mdluex i3 Klipper 0.4 nozzle': os.path.join(ROOT, 'Klipper', 'printer', 'Mdluex MK3S - Klipper 0.4 nozzle.json'),
@@ -174,9 +174,9 @@ BAMBU_CONVERT = {                       # Orca value -> Bambu Studio value
     'gcode_flavor': {'klipper': 'marlin', 'marlin2': 'marlin'},     # Klipper accepts Marlin's M204 too
     'printer_structure': {'undefine': 'i3'},
     'best_object_pos': {'0.5,0.5': '0.5x0.5'},
+    'support_style': {'organic': 'tree_hybrid'},
 }
 BAMBU_DROP = {                          # left to Bambu Studio's own default
-    'support_style',                    # Orca "organic"
     'seam_slope_type',                  # Orca scarf seam
     'top_color_penetration_layers', 'bottom_color_penetration_layers',   # Bambu rejects 0
 }
@@ -303,7 +303,7 @@ def main():
                  'instantiation': 'true', 'compatible_printers': compat, 'compatible_printers_condition': ''}
             p.update(pick(resolved[base], types['process'] - types['machine']))
             if layer is not None:
-                gap = f'{round(float(layer) * 1.25 + 1e-9, 2):g}'
+                gap = f'{round(float(layer) + 0.1 + 1e-9, 2):g}'   # support gap = layer + 0.1 mm (tree hybrid keeps it exact)
                 p.update({'layer_height': layer, 'initial_layer_print_height': spec['first_layer'],
                           'support_top_z_distance': gap, 'support_bottom_z_distance': gap})
             rel = f'{VENDOR}/process/{name}.json'
