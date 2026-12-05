@@ -101,5 +101,7 @@
 	],
 	"retract_lift_enforce": [
 		"Top Only"
-	]
+	],
+	"bed_custom_model": "C:/Users/mdlue/AppData/Roaming/OrcaSlicer/mdluex_bed/Mdluex_i3_bed.stl",
+	"bed_custom_texture": "C:/Users/mdlue/AppData/Roaming/OrcaSlicer/mdluex_bed/Mdluex_i3_texture.svg"
 }

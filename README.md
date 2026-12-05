@@ -113,7 +113,7 @@ and all process profiles:
 All layer heights are multiples of 0.04 mm (one full Z motor step on the TR8x8 screw) for even layers.
 Speed is limited automatically by the filament's max volumetric speed (9 mm³/s, measured with the Orca max-flow test), so the hotend never under-extrudes.
 Top surfaces: monotonic lines, one top wall, 1500 mm/s² accel. Outer walls: max 80 mm/s at 1500 mm/s² on every profile, which keeps curved surfaces smooth.
-Seams: **aligned back** (aligned, kept to the back of the part), with a **scarf seam** on smooth curves for outer and inner walls (corners keep a normal hidden seam). The scarf seam is 10 mm long, 35 mm/s, start height 10 %. Each outer loop ends with a small inward wipe ("wipe on loops") so the retraction happens inside the wall, not on the surface.
+Seams: **aligned**, with a **scarf seam** on smooth curves for outer and inner walls (corners keep a normal hidden seam). The scarf seam is 10 mm long, 35 mm/s, start height 10 %. Each outer loop ends with a small inward wipe ("wipe on loops") so the retraction happens inside the wall, not on the surface.
 Z-hop: **reduced 0.4 → 0.2 mm, only over top surfaces**, and travel avoids crossing walls (see the worn right Z nut issue under Hardware Specifications).
 Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap for easy removal. Brim-to-object gap 0.2 mm. Extra perimeters on steep overhangs.
 
@@ -127,6 +127,20 @@ Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap
 | **12 s** | ~60 min | **Perfect quality, and noticeably quieter** (the printer moves slower on small layers), but slower |
 
 For a showpiece, or when noise matters, set *Filament → Cooling → Slow printing down for better layer cooling → Layer time* to **12 s** for that print.
+
+### Bed model, texture and printer picture (`profiles/bed/`)
+*   `Mdluex_i3_bed.stl`: the real PEI sheet (230 × 230 mm plus the front tab), centred on the 230 × 210 mm printable area.
+*   `Mdluex_i3_texture.svg`: 10 mm grid (50 mm lines thicker) with the Mdluex logo in the centre. The logo's dark parts are light grey so they show on the dark sheet.
+*   `Mdluex_i3_cover.png`: 240 × 240 picture of the printer.
+
+Orca stores the bed model and texture as **absolute file paths** in the printer preset (`bed_custom_model`, `bed_custom_texture`), and the `.orca_printer` bundles store only those paths, not the files. The presets point to `%APPDATA%\OrcaSlicer\mdluex_bed\`. On another PC, copy the two files there (same user name), or re-select them in *Printer settings → Basic information → Printable space → Bed custom model / Bed custom texture*.
+Orca takes a printer's picture only from the built-in vendor profile (`Prusa MK3S_cover.png`), so a user preset cannot carry its own picture. To show the Mdluex picture, overwrite that file (needs an administrator PowerShell; an Orca update puts the original back, so run it again after updating):
+
+```powershell
+Copy-Item "$env:USERPROFILE\Desktop\Marlin-2.1.3-b3\profiles\bed\Mdluex_i3_cover.png" "C:\Program Files\OrcaSlicer\resources\profiles\Prusa\Prusa MK3S_cover.png" -Force
+esources\profiles\Prusa\Prusa MK3S_cover.png" -Force
+```
+
 
 ### How to Import
 *   **Bundle**: Orca → File → Import → **Import Configs...** → select the `.orca_printer` file.
