@@ -1,0 +1,13 @@
+{
+    "type": "machine_model",
+    "name": "Mdluex i3 Marlin",
+    "model_id": "Mdluex-i3-Marlin",
+    "nozzle_diameter": "0.4;0.25;0.6;0.8",
+    "machine_tech": "FFF",
+    "family": "Mdluex",
+    "bed_model": "Mdluex i3_bed.stl",
+    "bed_texture": "Mdluex i3_texture.svg",
+    "hotend_model": "",
+    "default_materials": "Mdluex PLA @Mdluex i3",
+    "default_bed_type": "Textured PEI Plate"
+}

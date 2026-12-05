@@ -44,7 +44,7 @@
 	"seam_position": "aligned",
 	"seam_slope_type": "external",
 	"seam_slope_conditional": "1",
-	"support_style": "tree_organic",
+	"support_style": "organic",
 	"support_object_xy_distance": "0.5",
 	"brim_object_gap": "0.2",
 	"wipe_on_loops": "1",

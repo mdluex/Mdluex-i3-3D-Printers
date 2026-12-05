@@ -128,24 +128,52 @@ Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap
 
 For a showpiece, or when noise matters, set *Filament → Cooling → Slow printing down for better layer cooling → Layer time* to **12 s** for that print.
 
+### Install in any Orca-based slicer: the "Mdluex" printer brand (recommended)
+`profiles/vendor/` holds a complete printer brand, **Mdluex → Mdluex i3 Klipper / Mdluex i3 Marlin** (one printer model per firmware, so both show in the printer list), like the built-in Prusa or Anycubic brands. It brings its **own printer picture, PEI bed model and logo bed texture**, and does not depend on any other brand:
+
+| Type | Presets |
+|---|---|
+| Printer | `Mdluex i3 Klipper` and `Mdluex i3 Marlin`, each with **0.25 / 0.4 / 0.6 / 0.8 nozzle** variants |
+| Process, 0.4 nozzle (tested) | `0.12mm Fine`, `0.16mm Quality`, `0.20mm Standard`, `0.20mm Speed` (default), `0.24mm Speed`, `0.28mm Speed` (all `@Mdluex i3`) |
+| Process, 0.25 nozzle | `0.08mm Fine`, `0.12mm Standard` (default), `0.16mm Draft` (`@Mdluex i3 0.25 nozzle`) |
+| Process, 0.6 nozzle | `0.24mm Standard` (default), `0.32mm Speed`, `0.40mm Draft` (`@Mdluex i3 0.6 nozzle`) |
+| Process, 0.8 nozzle | `0.32mm Standard` (default), `0.40mm Speed`, `0.48mm Draft` (`@Mdluex i3 0.8 nozzle`) |
+| Filament | `Mdluex PLA @Mdluex i3` (all nozzles) |
+
+The 0.4 mm processes are the tested ones. The other nozzles reuse them (0.08/0.12/0.16 from Fine/Quality/Standard, the larger ones from Standard/Speed/Draft) with layer heights for that nozzle: multiples of 0.04 mm (one Z step), at most 75 % of the nozzle, first layer 0.16 / 0.32 / 0.40 mm, support gaps 1.25 × layer height. Line widths are % of the nozzle, so they scale by themselves. These nozzle variants are **not test printed yet**. The 9 mm³/s flow limit of the hotend still applies, so 0.8 mm is not faster than 0.6 mm.
+**Defaults in every slicer:** 0.4 mm nozzle (listed first), **0.20mm Speed @Mdluex i3** process, **Textured PEI Plate** (`default_bed_type`).
+Only the Mdluex processes are listed: the printers no longer carry Prusa's `printer_notes` keywords, which made Orca also show the Prusa `@MK3S` processes.
+**Print host:** the Klipper printers send G-code to Moonraker at `http://mdluexi3.local:7125` (host type *OctoPrint*, which Moonraker understands) and open Mainsail at `http://mdluexi3.local` as the device page, in every slicer. The Marlin printers have no host.
+
+**Install:** close your slicers, double-click **`profiles/install_slicer_profiles.bat`** and accept the administrator prompt. The installer:
+1.  Finds every Orca-based slicer on the PC: Orca Slicer, Bambu Studio, Anycubic Slicer Next, Elegoo Slicer, Snapmaker Orca, QIDI Studio, Creality Print 6 and other Orca / Bambu Studio forks (from the Windows install list and from slicer data folders in `%APPDATA%`).
+2.  Lists them and asks which ones to install into (for example `1,3`, or `A` for all), then **which firmware your printer runs** (`K` Klipper, `M` Marlin, `B` both); only that printer is installed. PrusaSlicer is listed as **not supported**: it is not Orca-based and uses a different profile format.
+3.  Copies the brand into each chosen slicer's `resources\profiles\` (so it appears in the *Add printer* list) and its data folder's `system\` (so it loads), choosing the right version for that slicer:
+    *   **Settings:** `vendor/orca/` (all settings) for Orca Slicer and its forks; `vendor/compat/` for other Orca-based slicers such as Anycubic Slicer Next (same settings, but fuzzy skin `none`: those slicers show Orca's newer `disabled_fuzzy` as an *enabled* fuzzy skin option, and Anycubic really printed with it); `vendor/bambu/` for Bambu Studio and its forks, which cannot read some Orca-only values. That version changes only these: arc fitting `disabled` → `0`, fuzzy skin `disabled_fuzzy` → `none`, crosshatch infill → grid, support ironing `rectilinear` → `zig-zag`, G-code flavor → `marlin` (Klipper understands Marlin's acceleration commands), line widths % → mm; organic supports and scarf seams are left to Bambu Studio's defaults. Start / end G-code, bed size, host and every other setting are kept.
+    *   **Bed texture:** Orca maps the texture onto the 230 × 210 mm printable area; Bambu Studio and Anycubic stretch it over the whole PEI sheet and draw their own grid, so they get `Mdluex i3_texture_full_bed.svg` (logo only, placed with the sheet's 10 mm margins and front tab).
+    *   **Printer picture:** Bambu Studio takes printer pictures from `resources\images\printer_preview_<model id>.png`, so the installer adds `printer_preview_Mdluex-i3-Klipper.png` / `-Marlin.png` there (104 × 104).
+4.  Puts back the original Prusa MK3S picture if an older version of these profiles had replaced it.
+
+Then, in each slicer: open the printer list → *add / edit printers* → brand **Mdluex** → tick **Mdluex i3 Klipper** and/or **Mdluex i3 Marlin** with the nozzles you use → confirm, and pick `Mdluex i3 Klipper 0.4 nozzle` (or Marlin). The default process is **0.20mm Speed @Mdluex i3**, the one used for the test prints.
+*   **Remove:** run `install_slicer_profiles.bat -Uninstall` (or type `U` in the menu).
+*   **Without questions:** `install_slicer_profiles.bat -Targets A -Firmware klipper` (`klipper`, `marlin` or `both`).
+*   **After a slicer update**, run the installer again if the Mdluex brand is missing.
+*   **Identical to the tested profiles (Orca Slicer 2.5.1):** every setting matches the `@Mdluex` presets (only the filament values are stored once instead of once per extruder type), and the Kratos test model slices to the same time: 0.20mm Speed 45 min 7 s, 0.20mm Standard 52 min 4 s, Marlin 0.20mm Standard 52 min 58 s (all six processes checked the same way).
+*   All 15 processes slice with their nozzle in Orca Slicer 2.5.1, Bambu Studio 2.9 and Anycubic Slicer Next 2.0 (command-line test on a 20 mm cube). The slicers are different engines, so their times differ a little.
+
+**Rebuilding the brand after changing a profile:** edit the presets in `profiles/Klipper` / `profiles/Marlin`, import them into Orca Slicer, then run `python profiles/tools/build_vendor.py`. It asks Orca Slicer for the full settings of every preset (the repo presets only store the differences from Orca's Prusa MK3S) and rewrites `profiles/vendor/orca` and `profiles/vendor/bambu` (the Bambu version needs Bambu Studio installed).
+
 ### Bed model, texture and printer picture (`profiles/bed/`)
 *   `Mdluex_i3_bed.stl`: the real PEI sheet (230 × 230 mm plus the front tab), centred on the 230 × 210 mm printable area.
 *   `Mdluex_i3_texture.svg`: 10 mm grid (50 mm lines thicker) with the Mdluex logo in the centre. The logo's dark parts are light grey so they show on the dark sheet.
 *   `Mdluex_i3_cover.png`: 240 × 240 picture of the printer.
 
-Orca stores the bed model and texture as **absolute file paths** in the printer preset (`bed_custom_model`, `bed_custom_texture`), and the `.orca_printer` bundles store only those paths, not the files. The presets point to `%APPDATA%\OrcaSlicer\mdluex_bed\`. On another PC, copy the two files there (same user name), or re-select them in *Printer settings → Basic information → Printable space → Bed custom model / Bed custom texture*.
-Orca takes a printer's picture only from the built-in vendor profile (`Prusa MK3S_cover.png`), so a user preset cannot carry its own picture. To show the Mdluex picture, overwrite that file (needs an administrator PowerShell; an Orca update puts the original back, so run it again after updating):
+The Mdluex brand includes these three files, so nothing else is needed. The older Orca presets below use the bed files through absolute paths (`bed_custom_model` / `bed_custom_texture`, written with forward slashes because Orca strips backslashes) pointing to `C:/Users/mdlue/AppData/Roaming/OrcaSlicer/mdluex_bed/`.
 
-```powershell
-Copy-Item "$env:USERPROFILE\Desktop\Marlin-2.1.3-b3\profiles\bed\Mdluex_i3_cover.png" "C:\Program Files\OrcaSlicer\resources\profiles\Prusa\Prusa MK3S_cover.png" -Force
-esources\profiles\Prusa\Prusa MK3S_cover.png" -Force
-```
-
-
-### How to Import
+### Older Orca presets (`profiles/Klipper`, `profiles/Marlin`)
+These are the source of the brand. They inherit from Orca's built-in **Prusa MK3S 0.4 nozzle** profiles, so they only work in Orca Slicer, show the Prusa picture, and need the Prusa vendor enabled.
 *   **Bundle**: Orca → File → Import → **Import Configs...** → select the `.orca_printer` file.
 *   **Or individual files**: same menu, select the `.json` files in `printer/`, `filament/` and `process/`.
-*   The presets inherit from Orca's built-in **Prusa MK3S 0.4 nozzle** profiles, so keep the Prusa vendor enabled.
 
 ---
 
