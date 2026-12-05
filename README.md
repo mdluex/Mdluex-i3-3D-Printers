@@ -98,7 +98,7 @@ Located in: `profiles/`
 | `profiles/Klipper/` | `Mdluex MK3S - Klipper 0.4 nozzle` | Klipper (calls `START_PRINT` / `END_PRINT`) |
 | `profiles/Marlin/` | `Mdluex MK3S - Marlin 0.4 nozzle` | Marlin 2.1.3 (full start/end G-code, `M600`, LA via `M900`) |
 
-Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.3 (all confirmed by test cubes); bed 65 °C, minimum layer time 12 s)
+Each folder contains the printer, the filament (`Generic PLA @Mdluex`: 225 °C, flow 1.016, 9 mm³/s, PA 0.3 (all confirmed by test cubes); bed 65 °C, minimum layer time 6 s)
 and all process profiles:
 
 | Process | Layer | Use | Outer / inner wall | Infill |
@@ -117,7 +117,16 @@ Seams: **aligned back** (aligned, kept to the back of the part), with a **scarf 
 Z-hop: **reduced 0.4 → 0.2 mm, only over top surfaces**, and travel avoids crossing walls (see the worn right Z nut issue under Hardware Specifications).
 Supports: **organic tree**, top/bottom gap = 1.25 × layer height, 0.5 mm XY gap for easy removal. Brim-to-object gap 0.2 mm. Extra perimeters on steep overhangs.
 
-**Compared with the Anycubic Kobra S1 profiles (Anycubic Slicer Next):** the S1 process settings are almost the same as ours, because both come from the same Bambu/Orca defaults (walls, shells, overhang speeds, supports, brim, cooling). The S1's better quality comes from its hardware: CoreXY, direct drive (0.8 mm retraction, PA 0.035), 20 000 mm/s² with input shaping, and stronger cooling. Those values do not transfer to a Bowden i3. Taken from the S1: scarf seam details, extra perimeters on overhangs, a 12 s minimum layer time (20 mm/s minimum speed) so small tops and tips cool. Kept ours: 225 °C / flow 1.016 / PA 0.3 / 3 mm retraction (tested on this printer), bed 65 °C (S1: 55 °C), and support gap 0.25 mm (S1: 0.18 mm, which only works with its stronger cooling).
+**Compared with the Anycubic Kobra S1 profiles (Anycubic Slicer Next):** the S1 process settings are almost the same as ours, because both come from the same Bambu/Orca defaults (walls, shells, overhang speeds, supports, brim, cooling). The S1's better quality comes from its hardware: CoreXY, direct drive (0.8 mm retraction, PA 0.035), 20 000 mm/s² with input shaping, and stronger cooling. Those values do not transfer to a Bowden i3. Taken from the S1: scarf seam details, extra perimeters on overhangs, a longer minimum layer time (20 mm/s minimum speed) so small tops and tips cool. The S1 uses 12 s; we use **6 s**. On the Kratos test model 12 s took 60 min, 6 s takes 45 min and 4 s took 40 min, because each extra second slows every small layer. Kept ours: 225 °C / flow 1.016 / PA 0.3 / 3 mm retraction (tested on this printer), bed 65 °C (S1: 55 °C), and support gap 0.25 mm (S1: 0.18 mm, which only works with its stronger cooling).
+
+**Minimum layer time: 6 s (default) or 12 s (quiet, best quality).** Both were test printed with the Kratos model (0.20mm Speed):
+
+| Minimum layer time | Kratos print time | Result |
+|---|---|---|
+| **6 s** (profile default) | ~45 min | Almost the same quality as 12 s |
+| **12 s** | ~60 min | **Perfect quality, and noticeably quieter** (the printer moves slower on small layers), but slower |
+
+For a showpiece, or when noise matters, set *Filament → Cooling → Slow printing down for better layer cooling → Layer time* to **12 s** for that print.
 
 ### How to Import
 *   **Bundle**: Orca → File → Import → **Import Configs...** → select the `.orca_printer` file.
